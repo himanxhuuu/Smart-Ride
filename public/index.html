@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Uber Ride Platform</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="heroCopy">
+          <p class="eyebrow">Live C++ ride engine</p>
+          <h1>Uber Ride Platform</h1>
+          <p class="lede">Book rides, match drivers, add stops, cancel trips, and complete journeys through the connected backend.</p>
+        </div>
+        <div class="statusPill" id="connectionStatus">Connecting...</div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel controls">
+          <div class="panelHeader">
+            <h2>Ride request</h2>
+            <span id="rideId">Draft</span>
+          </div>
+
+          <label>
+            Pickup
+            <select id="source"></select>
+          </label>
+
+          <label>
+            Destination
+            <select id="destination"></select>
+          </label>
+
+          <label>
+            Vehicle
+            <div class="vehicleGrid" id="vehicleGrid"></div>
+          </label>
+
+          <label>
+            Optional stop
+            <select id="stop"></select>
+          </label>
+
+          <div class="actionGrid">
+            <button data-action="quote" class="primary">Book ride</button>
+            <button data-action="start">Assign & start</button>
+            <button data-action="addStop">Add stop</button>
+            <button data-action="complete">Complete</button>
+            <button data-action="cancel" class="danger">Cancel</button>
+          </div>
+        </aside>
+
+        <section class="stage">
+          <div class="map" id="map">
+            <div class="pulse"></div>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" id="routeSvg" aria-hidden="true"></svg>
+          </div>
+          <div class="metrics">
+            <article>
+              <span>Fare</span>
+              <strong id="fare">Rs 0</strong>
+            </article>
+            <article>
+              <span>Distance</span>
+              <strong id="distance">0 km</strong>
+            </article>
+            <article>
+              <span>Time</span>
+              <strong id="time">0 min</strong>
+            </article>
+            <article>
+              <span>Status</span>
+              <strong id="status">REQUESTED</strong>
+            </article>
+          </div>
+        </section>
+
+        <aside class="panel feed">
+          <div class="panelHeader">
+            <h2>Drivers</h2>
+            <span id="matchCount">0 matches</span>
+          </div>
+          <div id="driverList" class="driverList"></div>
+          <div class="receipt" id="receipt"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

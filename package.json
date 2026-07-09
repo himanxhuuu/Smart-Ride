@@ -1,0 +1,12 @@
+{
+  "name": "uber-ride-platform-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:cpp": "g++ -std=c++11 -Isrc Main.cpp -o UberRidePlatform.exe",
+    "start": "node server.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.1"
+  }
+}
